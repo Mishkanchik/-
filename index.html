@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Прогрес Буд — сучасна будівельна компанія. Преміум котеджі, житлові комплекси та комерційні об'єкти під ключ.">
+    <title>Прогрес Буд — На шляху до досконалості</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap');
+
+        :root {
+            --primary: #10b981;
+        }
+
+        .tailwind-config {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        /* Сучасний dark header як у прикладі */
+        .nav-dark {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        /* Hero — динамічний з слайдером */
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .card-hover {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 50px -15px rgb(16 185 129);
+        }
+
+        .slider-btn {
+            transition: all 0.3s ease;
+        }
+
+        .tag-pill {
+            transition: all 0.3s ease;
+        }
+
+        .tag-pill:hover {
+            background-color: #10b981;
+            color: white;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="tailwind-config">
+
+    <!-- HEADER — сучасний dark стиль як у CCG Development -->
+    <nav class="nav-dark fixed w-full top-0 z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-x-3">
+                <div
+                    class="w-10 h-10 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg">
+                    🏗️</div>
+                <div>
+                    <h1 class="heading-font text-3xl font-semibold tracking-[-1px] text-white">ПРОГРЕС</h1>
+                    <p class="text-emerald-300 text-xs tracking-[2px] -mt-1">БУД</p>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-x-8 text-white text-sm font-medium">
+                <a href="index.html" class="hover:text-emerald-400 transition-colors">Головна</a>
+                <a href="services.html" class="hover:text-emerald-400 transition-colors">Послуги</a>
+                <a href="projects.html" class="hover:text-emerald-400 transition-colors">Каталог проєктів</a>
+                <a href="about.html" class="hover:text-emerald-400 transition-colors">Про нас</a>
+                <a href="contact.html" class="hover:text-emerald-400 transition-colors">Контакти</a>
+            </div>
+
+            <!-- Right side (як у прикладі) -->
+            <div class="flex items-center gap-x-6">
+                <div class="hidden sm:flex items-center text-white text-sm">
+                    <i class="fa-solid fa-phone mr-2"></i>
+                    <a href="tel:+380677772211" class="hover:text-emerald-400">+38 067 777 22 11</a>
+                </div>
+
+                <!-- CTA кнопка як у прикладі -->
+                <a href="contact.html"
+                    class="bg-white text-slate-900 hover:bg-emerald-400 hover:text-white px-6 py-3 rounded-2xl text-sm font-semibold transition-all flex items-center gap-x-2 shadow-lg">
+                    <span>ЗАЛИШИТИ ЗАЯВКУ</span>
+                </a>
+
+                <!-- Mobile menu button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white text-3xl">
+                    <i id="hamburger" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-950 px-6 py-8 border-t border-white/10">
+            <div class="flex flex-col gap-y-5 text-white text-lg">
+                <a href="index.html" onclick="toggleMobileMenu()" class="py-3">Головна</a>
+                <a href="services.html" onclick="toggleMobileMenu()" class="py-3">Послуги</a>
+                <a href="projects.html" onclick="toggleMobileMenu()" class="py-3">Каталог проєктів</a>
+                <a href="about.html" onclick="toggleMobileMenu()" class="py-3">Про нас</a>
+                <a href="contact.html" onclick="toggleMobileMenu()" class="py-3">Контакти</a>
+                <a href="contact.html" onclick="toggleMobileMenu()"
+                    class="bg-emerald-500 text-center py-4 rounded-3xl mt-4 text-white font-semibold">Залишити
+                    заявку</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO — динамічний слайдер (3 слайди) -->
+    <section class="hero-slider relative">
+
+        <!-- Slide 1 -->
+        <div id="slide-1" class="hero-slide active"
+            style="background-image: linear-gradient(rgba(15,23,42,0.65), rgba(15,23,42,0.75)), url('https://picsum.photos/id/1015/2000/1200');">
+            <div class="max-w-7xl mx-auto px-6 h-full flex items-center pt-20">
+                <div class="max-w-2xl text-white">
+                    <div
+                        class="inline-flex items-center bg-white/10 backdrop-blur-md text-emerald-300 px-6 py-3 rounded-3xl text-sm mb-8">
+                        <span class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse mr-3"></span>
+                        ШВИДКІСТЬ МАЄ ЗНАЧЕННЯ
+                    </div>
+                    <h1 class="heading-font text-6xl md:text-7xl leading-none font-semibold tracking-[-2px]">
+                        На шляху до досконалості —<br>якість має значення
+                    </h1>
+                    <p class="mt-6 text-2xl text-white/90">Прогрес Буд — сучасний генеральний підрядник. Від ідеї до
+                        ключів за 9 місяців.</p>
+
+                    <div class="flex flex-wrap gap-4 mt-12">
+                        <a href="contact.html"
+                            class="bg-emerald-500 hover:bg-emerald-600 px-10 py-5 rounded-3xl text-lg font-semibold flex items-center gap-x-3">
+                            Почати проєкт
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="projects.html"
+                            class="border-2 border-white/70 hover:border-white px-10 py-5 rounded-3xl text-lg font-semibold">Переглянути
+                            каталоги</a>
+                    </div>
+
+                    <!-- Digital clock як у прикладі -->
+                    <div class="mt-16 flex items-center gap-6 text-white">
+                        <div class="text-6xl font-mono font-bold bg-white/10 backdrop-blur-md px-8 py-4 rounded-3xl"
+                            id="clock">08:14</div>
+                        <div class="text-sm leading-tight">
+                            Сьогодні ми вже<br>
+                            <span class="text-emerald-400 font-semibold">будуємо 3 нові об’єкти</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div id="slide-2" class="hero-slide"
+            style="background-image: linear-gradient(rgba(15,23,42,0.65), rgba(15,23,42,0.75)), url('https://picsum.photos/id/133/2000/1200');">
+            <div class="max-w-7xl mx-auto px-6 h-full flex items-center pt-20">
+                <div class="max-w-2xl text-white">
+                    <h1 class="heading-font text-6xl md:text-7xl leading-none font-semibold tracking-[-2px]">
+                        Еко-будинки, в яких хочеться жити вічно</h1>
+                    <p class="mt-6 text-2xl text-white/90">Сонячні панелі, розумний дім та натуральні матеріали.</p>
+                    <div class="flex gap-4 mt-12">
+                        <a href="projects.html"
+                            class="bg-white text-slate-900 px-10 py-5 rounded-3xl text-lg font-semibold">Дивитись
+                            еко-проєкти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div id="slide-3" class="hero-slide"
+            style="background-image: linear-gradient(rgba(15,23,42,0.65), rgba(15,23,42,0.75)), url('https://picsum.photos/id/201/2000/1200');">
+            <div class="max-w-7xl mx-auto px-6 h-full flex items-center pt-20">
+                <div class="max-w-2xl text-white">
+                    <h1 class="heading-font text-6xl md:text-7xl leading-none font-semibold tracking-[-2px]">Преміум
+                        котеджі під ключ</h1>
+                    <p class="mt-6 text-2xl text-white/90">Індивідуальний дизайн + 20 років гарантії</p>
+                    <a href="contact.html"
+                        class="inline-flex mt-12 bg-emerald-500 px-10 py-5 rounded-3xl text-lg font-semibold">Замовити
+                        свій котедж</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider controls -->
+        <button onclick="prevSlide()"
+            class="absolute left-6 bottom-12 text-white text-4xl bg-black/30 hover:bg-black/50 p-4 rounded-3xl slider-btn z-10">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button onclick="nextSlide()"
+            class="absolute right-6 bottom-12 text-white text-4xl bg-black/30 hover:bg-black/50 p-4 rounded-3xl slider-btn z-10">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Dots -->
+        <div class="absolute bottom-8 left-1/2 flex gap-x-3 z-10">
+            <button onclick="goToSlide(1)" id="dot-1" class="w-3 h-3 rounded-full bg-white active"></button>
+            <button onclick="goToSlide(2)" id="dot-2" class="w-3 h-3 rounded-full bg-white"></button>
+            <button onclick="goToSlide(3)" id="dot-3" class="w-3 h-3 rounded-full bg-white"></button>
+        </div>
+    </section>
+
+    <!-- Теги як у прикладі (динамічні pills) -->
+    <div class="max-w-7xl mx-auto px-6 -mt-8 relative z-20">
+        <div class="flex flex-wrap gap-3 justify-center bg-white shadow-xl rounded-3xl py-6 px-8">
+            <span onclick="this.classList.toggle('tag-pill')"
+                class="tag-pill cursor-pointer bg-slate-100 text-slate-700 px-6 py-3 rounded-3xl text-sm font-medium">будівельна
+                компанія</span>
+            <span onclick="this.classList.toggle('tag-pill')"
+                class="tag-pill cursor-pointer bg-slate-100 text-slate-700 px-6 py-3 rounded-3xl text-sm font-medium">якість</span>
+            <span onclick="this.classList.toggle('tag-pill')"
+                class="tag-pill cursor-pointer bg-slate-100 text-slate-700 px-6 py-3 rounded-3xl text-sm font-medium">повний
+                цикл</span>
+            <span onclick="this.classList.toggle('tag-pill')"
+                class="tag-pill cursor-pointer bg-slate-100 text-slate-700 px-6 py-3 rounded-3xl text-sm font-medium">проєктування</span>
+            <span onclick="this.classList.toggle('tag-pill')"
+                class="tag-pill cursor-pointer bg-slate-100 text-slate-700 px-6 py-3 rounded-3xl text-sm font-medium">еко-будівництво</span>
+            <span onclick="this.classList.toggle('tag-pill')"
+                class="tag-pill cursor-pointer bg-slate-100 text-slate-700 px-6 py-3 rounded-3xl text-sm font-medium">швидкість</span>
+        </div>
+    </div>
+
+    <!-- Секція послуг з горизонтальним скрол-слайдером -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <h2 class="heading-font text-5xl font-semibold">Наші послуги</h2>
+                <a href="services.html" class="text-emerald-500 flex items-center gap-x-2 text-lg">Всі послуги <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Горизонтальний слайдер послуг -->
+            <div class="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide" id="services-slider">
+                <div class="card-hover min-w-[320px] bg-slate-50 rounded-3xl p-8 snap-start">
+                    <div class="text-6xl mb-6">🏡</div>
+                    <h3 class="text-3xl font-semibold mb-3">Житлові комплекси</h3>
+                    <p class="text-slate-600">Повний цикл будівництва від фундаменту до оздоблення</p>
+                    <div class="mt-8 text-emerald-500 font-medium">від 25 000 грн/м²</div>
+                </div>
+                <div class="card-hover min-w-[320px] bg-slate-50 rounded-3xl p-8 snap-start">
+                    <div class="text-6xl mb-6">🌲</div>
+                    <h3 class="text-3xl font-semibold mb-3">Еко-котеджі</h3>
+                    <p class="text-slate-600">Розумні будинки з сонячними панелями та природними матеріалами</p>
+                    <div class="mt-8 text-emerald-500 font-medium">20 років гарантії</div>
+                </div>
+                <div class="card-hover min-w-[320px] bg-slate-50 rounded-3xl p-8 snap-start">
+                    <div class="text-6xl mb-6">🏢</div>
+                    <h3 class="text-3xl font-semibold mb-3">Комерційна нерухомість</h3>
+                    <p class="text-slate-600">Офіси, склади, торгові центри під ключ</p>
+                    <div class="mt-8 text-emerald-500 font-medium">Індивідуальний розрахунок</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог проєктів — великий слайдер -->
+    <section class="py-24 bg-slate-950 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="heading-font text-5xl font-semibold mb-12">Каталог наших проєктів</h2>
+
+            <div class="relative" id="projects-slider">
+                <div class="flex gap-8 overflow-hidden" id="projects-container">
+                    <!-- JS заповнює слайди -->
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-x-4 mt-10">
+                <button onclick="prevProject()"
+                    class="w-12 h-12 border border-white/30 rounded-3xl flex items-center justify-center text-2xl hover:bg-white/10"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <button onclick="nextProject()"
+                    class="w-12 h-12 border border-white/30 rounded-3xl flex items-center justify-center text-2xl hover:bg-white/10"><i
+                        class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-white py-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12">
+            <div class="md:col-span-5">
+                <div class="flex items-center gap-x-3 mb-6">
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center text-3xl">
+                        🏗️</div>
+                    <h1 class="heading-font text-4xl font-semibold">ПРОГРЕС БУД</h1>
+                </div>
+                <p class="text-slate-400">Сучасне будівництво, яке надихає. Дубно, Рівненська область.</p>
+            </div>
+            <div class="md:col-span-2 space-y-4">
+                <a href="services.html" class="block hover:text-emerald-400">Послуги</a>
+                <a href="projects.html" class="block hover:text-emerald-400">Каталог</a>
+                <a href="about.html" class="block hover:text-emerald-400">Про нас</a>
+            </div>
+            <div class="md:col-span-3 space-y-4 text-slate-400">
+                <p>+38 067 777 22 11</p>
+                <p>office@progresbud.ua</p>
+                <p>м. Дубно, вул. Шевченка, 45</p>
+            </div>
+            <div class="md:col-span-2 text-xs text-slate-500">© 2026 Прогрес Буд • Всі права захищені</div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already loaded
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('hamburger');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+
+        // Hero slider
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        function showSlide(n) {
+            document.querySelectorAll('.hero-slide').forEach(slide => slide.classList.remove('active'));
+            document.getElementById('slide-' + n).classList.add('active');
+
+            // Dots
+            document.querySelectorAll('#dot-1, #dot-2, #dot-3').forEach(dot => dot.classList.remove('active', 'bg-emerald-400'));
+            document.getElementById('dot-' + n).classList.add('active', 'bg-emerald-400');
+        }
+
+        function nextSlide() {
+            currentSlide = currentSlide === totalSlides ? 1 : currentSlide + 1;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = currentSlide === 1 ? totalSlides : currentSlide - 1;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            showSlide(n);
+        }
+
+        // Автослайдер героя
+        setInterval(() => {
+            nextSlide();
+        }, 6000);
+
+        // Оновлення годинника як у прикладі
+        function updateClock() {
+            const clock = document.getElementById('clock');
+            setInterval(() => {
+                const now = new Date();
+                let hours = now.getHours().toString().padStart(2, '0');
+                let minutes = now.getMinutes().toString().padStart(2, '0');
+                clock.textContent = `${hours}:${minutes}`;
+            }, 1000);
+        }
+
+        // Простий слайдер проєктів (каталог)
+        const projectsData = [
+            { title: "Вілла «Гармонія»", location: "Карпати, 2025", img: "https://picsum.photos/id/133/800/600" },
+            { title: "Житловий комплекс «Сонячний»", location: "Дубно, 2025", img: "https://picsum.photos/id/201/800/600" },
+            { title: "Еко-будинок «Зелений Берег»", location: "Рівне, 2024", img: "https://picsum.photos/id/1016/800/600" },
+            { title: "Бізнес-центр «Прогрес»", location: "Львів, 2025", img: "https://picsum.photos/id/1005/800/600" }
+        ];
+
+        function renderProjects() {
+            const container = document.getElementById('projects-container');
+            container.innerHTML = '';
+
+            projectsData.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = `min-w-[340px] bg-slate-900 rounded-3xl overflow-hidden card-hover`;
+                card.innerHTML = `
+                    <img src="${project.img}" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <p class="text-emerald-400 text-sm">${project.location}</p>
+                        <h4 class="text-2xl font-semibold mt-2">${project.title}</h4>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        let currentProjectIndex = 0;
+
+        function nextProject() {
+            currentProjectIndex = (currentProjectIndex + 1) % projectsData.length;
+            document.getElementById('projects-container').scrollBy({ left: 360, behavior: 'smooth' });
+        }
+
+        function prevProject() {
+            currentProjectIndex = (currentProjectIndex - 1 + projectsData.length) % projectsData.length;
+            document.getElementById('projects-container').scrollBy({ left: -360, behavior: 'smooth' });
+        }
+
+        // Ініціалізація
+        window.onload = () => {
+            updateClock();
+            renderProjects();
+            showSlide(1);
+            console.log('%c✅ Прогрес Буд — динамічний сучасний сайт з слайдерами завантажено!', 'color:#10b981; font-weight:700');
+        };
+    </script>
+</body>
+
+</html>
